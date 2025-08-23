@@ -25,6 +25,11 @@ public class userService {
         myUser.setRoles(Arrays.asList("USER"));
         userRepo.save(myUser);
     }
+    public void saveAdmin(user myUser){
+        myUser.setPassword(passwordEncoder.encode(myUser.getPassword()));
+        myUser.setRoles(Arrays.asList("USER", "ADMIN"));
+        userRepo.save(myUser);
+    }
 
     public void saveEntry(user myUser){
         userRepo.save(myUser);
